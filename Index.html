@@ -28,10 +28,10 @@
             scroll-behavior: smooth;
         }
 
-        /* Header */
+        /* --- Header & Menu Responsivo --- */
         header {
             background-color: var(--branco);
-            padding: 1.5rem 8%;
+            padding: 1rem 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -48,18 +48,38 @@
             text-transform: uppercase;
         }
 
-        nav a {
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li { margin-left: 25px; }
+
+        .nav-menu a {
             text-decoration: none;
             color: var(--texto);
-            margin-left: 25px;
             font-weight: 600;
             font-size: 0.9rem;
             transition: 0.3s;
         }
 
-        nav a:hover { color: var(--verde-principal); }
+        .nav-menu a:hover { color: var(--verde-principal); }
 
-        /* Hero Section */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--verde-principal);
+            border-radius: 2px;
+        }
+
+        /* --- Hero Section --- */
         .hero-inst {
             background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(27, 67, 50, 0.85)), 
                         url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1500&q=80');
@@ -70,56 +90,57 @@
             color: white;
         }
 
-        .hero-inst h1 { font-size: 3rem; margin-bottom: 20px; }
-        .hero-inst p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.9; }
+        .hero-inst h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 20px; }
+        .hero-inst p { font-size: 1.1rem; max-width: 700px; margin: 0 auto; opacity: 0.9; }
 
-        /* Seção Sobre */
-        .section-padding { padding: 80px 8%; }
+        /* --- Seções Gerais --- */
+        .section-padding { padding: 60px 8%; }
         
         .sobre-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            gap: 40px;
             align-items: center;
         }
 
         .img-box {
             width: 100%;
-            height: 450px;
+            height: 400px;
             background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80');
             background-size: cover;
+            background-position: center;
             border-radius: 15px;
-            border-bottom: 10px solid var(--verde-principal);
+            border-bottom: 8px solid var(--verde-principal);
         }
 
-        /* Serviços */
+        /* --- Especialidades --- */
         .servicos { background-color: var(--gelo); }
-        .titulo-central { text-align: center; margin-bottom: 50px; }
-        .titulo-central h2 { font-size: 2.2rem; color: var(--verde-escuro); }
+        .titulo-central { text-align: center; margin-bottom: 40px; }
+        .titulo-central h2 { font-size: 2rem; color: var(--verde-escuro); }
 
         .cards-servicos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            gap: 20px;
         }
 
         .s-card {
             background: white;
-            padding: 40px;
+            padding: 30px;
             border-radius: 10px;
             border-top: 5px solid var(--verde-principal);
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
 
-        /* Equipe - 6 Pessoas */
+        /* --- Liderança (6 Pessoas) --- */
         .equipe-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(3, 1fr); /* Desktop */
             gap: 30px;
             margin-top: 40px;
         }
 
-        .membro { text-align: center; padding: 15px; }
+        .membro { text-align: center; padding: 10px; }
         .membro img {
             width: 140px;
             height: 140px;
@@ -130,49 +151,76 @@
             transition: 0.4s;
             border: 3px solid var(--verde-claro);
         }
-        .membro:hover img { filter: grayscale(0%); transform: scale(1.05); border-color: var(--verde-principal); }
-        .membro h4 { color: var(--verde-escuro); margin-bottom: 5px; }
+        .membro:hover img { filter: grayscale(0%); transform: scale(1.05); }
 
-        /* Valores e Visão (Substituindo FAQ) */
+        /* --- Compromisso --- */
         .missao-visao { background-color: var(--verde-claro); text-align: center; }
         .valores-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
         }
         .valor-box { background: white; padding: 30px; border-radius: 10px; }
-        .valor-box h4 { color: var(--verde-principal); font-size: 1.3rem; margin-bottom: 10px; }
 
-        /* Footer Antigo Estilizado */
+        /* --- Footer --- */
         footer {
             background-color: var(--verde-escuro);
             color: white;
-            padding: 3rem 8% 1rem;
+            padding: 4rem 8% 2rem;
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
             margin-bottom: 2rem;
         }
 
-        .footer-grid h4 { margin-bottom: 1.2rem; color: var(--verde-claro); }
+        .footer-grid h4 { margin-bottom: 1.2rem; color: var(--verde-claro); font-size: 1.1rem; }
         .footer-grid p, .footer-grid a { 
             font-size: 0.9rem; 
             opacity: 0.8; 
-            margin-bottom: 10px; 
+            margin-bottom: 12px; 
             color: white; 
             text-decoration: none;
             display: block;
         }
-        .footer-grid a:hover { opacity: 1; color: var(--verde-claro); }
+        .footer-grid a:hover { opacity: 1; color: var(--verde-claro); text-decoration: underline; }
+
+        /* --- MEDIA QUERIES (Responsividade) --- */
+
+        @media (max-width: 992px) {
+            .equipe-grid { grid-template-columns: repeat(2, 1fr); }
+            .sobre-grid { grid-template-columns: 1fr; text-align: center; }
+            .img-box { height: 300px; }
+        }
 
         @media (max-width: 768px) {
-            .sobre-grid { grid-template-columns: 1fr; }
-            .hero-inst h1 { font-size: 2rem; }
+            header { padding: 1rem 5%; }
+            .menu-toggle { display: flex; }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                height: 50vh;
+                background-color: var(--branco);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.5s;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active { left: 0; }
+            .nav-menu li { margin: 15px 0; }
+
+            .hero-inst { padding: 80px 5%; }
+            .equipe-grid { grid-template-columns: 1fr; }
+            .section-padding { padding: 40px 5%; }
         }
     </style>
 </head>
@@ -180,26 +228,31 @@
 
     <header>
         <div class="logo">Imobiliária Marques</div>
-        <nav>
-            <a href="#historia">História</a>
-            <a href="#servicos">Especialidades</a>
-            <a href="#equipe">Liderança</a>
-            <a href="#visao">Compromisso</a>
-        </nav>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#historia">História</a></li>
+            <li><a href="#servicos">Especialidades</a></li>
+            <li><a href="#equipe">Liderança</a></li>
+            <li><a href="#visao">Compromisso</a></li>
+        </ul>
     </header>
 
     <section class="hero-inst">
         <h1>Excelência e Confiança Patrimonial</h1>
-        <p>A Imobiliária Marques combina tradição e inovação para oferecer a melhor consultoria do mercado.</p>
+        <p>A Imobiliária Marques combina três décadas de história com uma visão moderna do mercado imobiliário.</p>
     </section>
 
     <section id="historia" class="section-padding sobre-grid">
         <div class="img-box"></div>
         <div class="texto-box">
-            <h2 style="color: var(--verde-principal); font-size: 2.2rem; margin-bottom: 20px;">Tradição que se renova</h2>
-            <p>Desde 1995, a Imobiliária Marques se destaca pela seriedade no trato com o patrimônio alheio. O que começou como um escritório especializado em regularização fundiária tornou-se uma das maiores referências em gestão imobiliária de alto padrão.</p>
+            <h2 style="color: var(--verde-principal); font-size: 2rem; margin-bottom: 20px;">Tradição que se renova</h2>
+            <p>Desde 1995, a Imobiliária Marques se destaca pela seriedade no trato com o patrimônio alheio. O que começou como um escritório especializado em regularização fundiária tornou-se referência em gestão de alto padrão.</p>
             <br>
-            <p>Nossa missão é garantir que cada transação seja feita com a máxima segurança jurídica, proporcionando tranquilidade para quem vende e solidez para quem compra.</p>
+            <p>Nossa missão é garantir que cada transação seja feita com a máxima segurança jurídica, proporcionando tranquilidade para famílias e investidores.</p>
         </div>
     </section>
 
@@ -210,15 +263,15 @@
         <div class="cards-servicos">
             <div class="s-card">
                 <h3>Consultoria Estratégica</h3>
-                <p>Análise de portfólio para investidores que buscam rentabilidade e valorização a longo prazo.</p>
+                <p>Análise de portfólio para investidores que buscam rentabilidade e valorização.</p>
             </div>
             <div class="s-card">
                 <h3>Gestão Patrimonial</h3>
-                <p>Cuidamos de cada detalhe da sua carteira de imóveis, desde a manutenção até a parte tributária.</p>
+                <p>Cuidamos da sua carteira de imóveis, desde a manutenção até a parte tributária.</p>
             </div>
             <div class="s-card">
                 <h3>Venda Consultiva</h3>
-                <p>Não apenas anunciamos; criamos uma estratégia de marketing exclusiva para cada propriedade.</p>
+                <p>Estratégias de marketing exclusivas para propriedades que exigem discrição e valor.</p>
             </div>
         </div>
     </section>
@@ -226,36 +279,36 @@
     <section id="equipe" class="section-padding">
         <div class="titulo-central">
             <h2>Liderança Executiva</h2>
-            <p>Conheça os especialistas por trás da nossa excelência.</p>
+            <p>Os especialistas responsáveis pela nossa solidez no mercado.</p>
         </div>
         <div class="equipe-grid">
             <div class="membro">
-                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="CEO">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Membro">
                 <h4>Augusto Marques</h4>
                 <p><small>Presidente & Fundador</small></p>
             </div>
             <div class="membro">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Diretora">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Membro">
                 <h4>Helena Marques</h4>
                 <p><small>Diretora de Operações</small></p>
             </div>
             <div class="membro">
-                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Juridico">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Membro">
                 <h4>Ricardo Souza</h4>
                 <p><small>Chief Legal Officer</small></p>
             </div>
             <div class="membro">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Vendas">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Membro">
                 <h4>Marcos Vinícius</h4>
                 <p><small>Diretor Comercial</small></p>
             </div>
             <div class="membro">
-                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Atendimento">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Membro">
                 <h4>Patrícia Lima</h4>
-                <p><small>Gerente de Relacionamento</small></p>
+                <p><small>Gerente de Atendimento</small></p>
             </div>
             <div class="membro">
-                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80" alt="Finanças">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80" alt="Membro">
                 <h4>Eduardo Dias</h4>
                 <p><small>Diretor Financeiro</small></p>
             </div>
@@ -273,11 +326,11 @@
             </div>
             <div class="valor-box">
                 <h4>Inovação</h4>
-                <p>Investimento constante em tecnologia para agilizar processos burocráticos.</p>
+                <p>Investimento em tecnologia para agilizar processos burocráticos e vistorias.</p>
             </div>
             <div class="valor-box">
                 <h4>Sustentabilidade</h4>
-                <p>Apoio a projetos que visam o desenvolvimento urbano consciente e sustentável.</p>
+                <p>Apoio ao desenvolvimento urbano consciente e à preservação de áreas verdes.</p>
             </div>
         </div>
     </section>
@@ -286,7 +339,7 @@
         <div class="footer-grid">
             <div>
                 <h4>Imobiliária Marques</h4>
-                <p>Elevando o padrão do mercado imobiliário com ética e foco em resultados desde 1995.</p>
+                <p>Elevando o padrão do mercado imobiliário com ética desde 1995.</p>
             </div>
             <div>
                 <h4>Contato Direto</h4>
@@ -295,18 +348,33 @@
             </div>
             <div>
                 <h4>Siga-nos</h4>
-                <a href="https://instagram.com/marquesoffice" target="_blank">Instagram: @imobiliariamarques</a>
-                <p>LinkedIn: /imobiliaria-marques</p>
+                <a href="https://instagram.com/imobiliariamarques" target="_blank">Instagram: @imobiliariamarques</a>
+                <a href="#">LinkedIn /imob-marques</a>
             </div>
             <div>
-                <h4>Endereço</h4>
-                <p>Av. das Palmeiras, 1000 - Centro</p>
+                <h4>Localização</h4>
+                <p>Av. das Palmeiras, 1000</p>
                 <p>São Paulo - SP</p>
             </div>
         </div>
-        <hr style="opacity: 0.1; margin-bottom: 1rem;">
-        <p style="text-align: center; font-size: 0.8rem;">&copy; 2026 Imobiliária Marques - Consultoria & Gestão. Todos os direitos reservados.</p>
+        <hr style="opacity: 0.1; margin-bottom: 1.5rem;">
+        <p style="text-align: center; font-size: 0.8rem;">&copy; 2026 Imobiliária Marques. Todos os direitos reservados.</p>
     </footer>
 
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fecha o menu ao clicar em um link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
 </body>
 </html>
