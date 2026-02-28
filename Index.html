@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institucional | Imobiliária Marques</title>
+    <style>
+        :root {
+            --verde-escuro: #1b4332;
+            --verde-principal: #2d6a4f;
+            --verde-claro: #d8f3dc;
+            --branco: #ffffff;
+            --gelo: #f8f9fa;
+            --texto: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--texto);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--branco);
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--verde-principal);
+            text-transform: uppercase;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto);
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--verde-principal); }
+
+        /* Hero Section */
+        .hero-inst {
+            background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(27, 67, 50, 0.85)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 8%;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-inst h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero-inst p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.9; }
+
+        /* Seção Sobre */
+        .section-padding { padding: 80px 8%; }
+        
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .img-box {
+            width: 100%;
+            height: 450px;
+            background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            border-radius: 15px;
+            border-bottom: 10px solid var(--verde-principal);
+        }
+
+        /* Serviços */
+        .servicos { background-color: var(--gelo); }
+        .titulo-central { text-align: center; margin-bottom: 50px; }
+        .titulo-central h2 { font-size: 2.2rem; color: var(--verde-escuro); }
+
+        .cards-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .s-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            border-top: 5px solid var(--verde-principal);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Equipe - 6 Pessoas */
+        .equipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .membro { text-align: center; padding: 15px; }
+        .membro img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            filter: grayscale(100%);
+            transition: 0.4s;
+            border: 3px solid var(--verde-claro);
+        }
+        .membro:hover img { filter: grayscale(0%); transform: scale(1.05); border-color: var(--verde-principal); }
+        .membro h4 { color: var(--verde-escuro); margin-bottom: 5px; }
+
+        /* Valores e Visão (Substituindo FAQ) */
+        .missao-visao { background-color: var(--verde-claro); text-align: center; }
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .valor-box { background: white; padding: 30px; border-radius: 10px; }
+        .valor-box h4 { color: var(--verde-principal); font-size: 1.3rem; margin-bottom: 10px; }
+
+        /* Footer Antigo Estilizado */
+        footer {
+            background-color: var(--verde-escuro);
+            color: white;
+            padding: 3rem 8% 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-grid h4 { margin-bottom: 1.2rem; color: var(--verde-claro); }
+        .footer-grid p, .footer-grid a { 
+            font-size: 0.9rem; 
+            opacity: 0.8; 
+            margin-bottom: 10px; 
+            color: white; 
+            text-decoration: none;
+            display: block;
+        }
+        .footer-grid a:hover { opacity: 1; color: var(--verde-claro); }
+
+        @media (max-width: 768px) {
+            .sobre-grid { grid-template-columns: 1fr; }
+            .hero-inst h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Imobiliária Marques</div>
+        <nav>
+            <a href="#historia">História</a>
+            <a href="#servicos">Especialidades</a>
+            <a href="#equipe">Liderança</a>
+            <a href="#visao">Compromisso</a>
+        </nav>
+    </header>
+
+    <section class="hero-inst">
+        <h1>Excelência e Confiança Patrimonial</h1>
+        <p>A Imobiliária Marques combina tradição e inovação para oferecer a melhor consultoria do mercado.</p>
+    </section>
+
+    <section id="historia" class="section-padding sobre-grid">
+        <div class="img-box"></div>
+        <div class="texto-box">
+            <h2 style="color: var(--verde-principal); font-size: 2.2rem; margin-bottom: 20px;">Tradição que se renova</h2>
+            <p>Desde 1995, a Imobiliária Marques se destaca pela seriedade no trato com o patrimônio alheio. O que começou como um escritório especializado em regularização fundiária tornou-se uma das maiores referências em gestão imobiliária de alto padrão.</p>
+            <br>
+            <p>Nossa missão é garantir que cada transação seja feita com a máxima segurança jurídica, proporcionando tranquilidade para quem vende e solidez para quem compra.</p>
+        </div>
+    </section>
+
+    <section id="servicos" class="section-padding servicos">
+        <div class="titulo-central">
+            <h2>Nossa Especialidade</h2>
+        </div>
+        <div class="cards-servicos">
+            <div class="s-card">
+                <h3>Consultoria Estratégica</h3>
+                <p>Análise de portfólio para investidores que buscam rentabilidade e valorização a longo prazo.</p>
+            </div>
+            <div class="s-card">
+                <h3>Gestão Patrimonial</h3>
+                <p>Cuidamos de cada detalhe da sua carteira de imóveis, desde a manutenção até a parte tributária.</p>
+            </div>
+            <div class="s-card">
+                <h3>Venda Consultiva</h3>
+                <p>Não apenas anunciamos; criamos uma estratégia de marketing exclusiva para cada propriedade.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipe" class="section-padding">
+        <div class="titulo-central">
+            <h2>Liderança Executiva</h2>
+            <p>Conheça os especialistas por trás da nossa excelência.</p>
+        </div>
+        <div class="equipe-grid">
+            <div class="membro">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="CEO">
+                <h4>Augusto Marques</h4>
+                <p><small>Presidente & Fundador</small></p>
+            </div>
+            <div class="membro">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Diretora">
+                <h4>Helena Marques</h4>
+                <p><small>Diretora de Operações</small></p>
+            </div>
+            <div class="membro">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Juridico">
+                <h4>Ricardo Souza</h4>
+                <p><small>Chief Legal Officer</small></p>
+            </div>
+            <div class="membro">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Vendas">
+                <h4>Marcos Vinícius</h4>
+                <p><small>Diretor Comercial</small></p>
+            </div>
+            <div class="membro">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Atendimento">
+                <h4>Patrícia Lima</h4>
+                <p><small>Gerente de Relacionamento</small></p>
+            </div>
+            <div class="membro">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80" alt="Finanças">
+                <h4>Eduardo Dias</h4>
+                <p><small>Diretor Financeiro</small></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="visao" class="section-padding missao-visao">
+        <div class="titulo-central">
+            <h2>Nossos Compromissos</h2>
+        </div>
+        <div class="valores-grid">
+            <div class="valor-box">
+                <h4>Transparência</h4>
+                <p>Relatórios detalhados e comunicação aberta em todas as fases da negociação.</p>
+            </div>
+            <div class="valor-box">
+                <h4>Inovação</h4>
+                <p>Investimento constante em tecnologia para agilizar processos burocráticos.</p>
+            </div>
+            <div class="valor-box">
+                <h4>Sustentabilidade</h4>
+                <p>Apoio a projetos que visam o desenvolvimento urbano consciente e sustentável.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Imobiliária Marques</h4>
+                <p>Elevando o padrão do mercado imobiliário com ética e foco em resultados desde 1995.</p>
+            </div>
+            <div>
+                <h4>Contato Direto</h4>
+                <a href="https://wa.me/5511999999999" target="_blank">WhatsApp: (11) 9999-9999</a>
+                <a href="mailto:contato@imobiliariamarques.com.br">contato@imobiliariamarques.com.br</a>
+            </div>
+            <div>
+                <h4>Siga-nos</h4>
+                <a href="https://instagram.com/imobiliariamarques" target="_blank">Instagram: @imobiliariamarques</a>
+                <p>LinkedIn: /imobiliaria-marques</p>
+            </div>
+            <div>
+                <h4>Endereço</h4>
+                <p>Av. das Palmeiras, 1000 - Centro</p>
+                <p>São Paulo - SP</p>
+            </div>
+        </div>
+        <hr style="opacity: 0.1; margin-bottom: 1rem;">
+        <p style="text-align: center; font-size: 0.8rem;">&copy; 2026 Imobiliária Marques - Consultoria & Gestão. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
