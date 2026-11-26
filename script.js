@@ -295,16 +295,14 @@
   }
 
   function formatWhatsAppMessage(data) {
-    const lines = [
-      '🏠 *Novo Lead - Imobiliária Marques*',
-      '',
-      `👤 *Nome:* ${data.nome}`,
-      `📧 *E-mail:* ${data.email}`,
-      `📱 *WhatsApp:* ${data.telefone}`,
-      ''
-    ];
+    const msg = `Olá! Me chamo ${data.nome} e tenho interesse nos imóveis da Imobiliária Marques. Gostaria de saber mais sobre as opções disponíveis.
 
-    return lines.join('\n');
+Meu e-mail: ${data.email}
+Meu WhatsApp: ${data.telefone}
+
+Aguardo retorno, obrigado!`;
+
+    return msg;
   }
 
   function showFormError(message) {
