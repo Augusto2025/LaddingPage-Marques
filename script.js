@@ -127,7 +127,7 @@
   }
 
   // ========================================
-  // Form Validation & Submission (Netlify Forms)
+  // Form Validation & Submission (WhatsApp)
   // ========================================
   function initFormHandling() {
     if (!leadForm) return;
@@ -154,6 +154,8 @@
     }
 
     leadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
       // Validate all fields before submitting
       let isValid = true;
       formFields.forEach(field => {
@@ -169,16 +171,14 @@
       }
 
       if (!isValid) {
-        e.preventDefault();
         // Focus first invalid field
         const firstInvalid = leadForm.querySelector('.error input, .error select, .error textarea');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      // Valid form - submit via fetch to Netlify
-      e.preventDefault();
-      await submitFormNetlify();
+      // Valid form - open WhatsApp with pre-filled message
+      await submitToWhatsApp();
     });
   }
 
@@ -238,64 +238,73 @@
     return isValid;
   }
 
-  async function submitFormNetlify() {
+  async function submitToWhatsApp() {
     const formData = new FormData(leadForm);
+    const data = Object.fromEntries(formData.entries());
 
     // Show loading state
     submitBtn.classList.add('loading');
     submitBtn.disabled = true;
 
     try {
-      // Submit to Netlify Forms
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString()
-      });
+      // Build WhatsApp message
+      const msg = formatWhatsAppMessage(data);
+      const whatsappUrl = `https://wa.me/5591999999999?text=${encodeURIComponent(msg)}`;
 
-      if (response.ok) {
-        // Success - show success message, keep form visible
-        formSuccess.style.display = 'flex';
-        formSuccess.style.animation = 'slideUp 0.4s ease';
+      // Show success message (form stays visible)
+      formSuccess.style.display = 'flex';
+      formSuccess.style.animation = 'slideUp 0.4s ease';
 
-        // Track conversion (add your analytics here)
-        if (typeof gtag !== 'undefined') {
-          gtag('event', 'generate_lead', {
-            event_category: 'engagement',
-            event_label: 'captacao_form'
-          });
-        }
-
-        // Optionally reset form after a delay
-        setTimeout(() => {
-          leadForm.reset();
-          // Remove has-value classes
-          formFields.forEach(field => {
-            const wrapper = field.closest('.form-field');
-            wrapper?.classList.remove('has-value');
-          });
-          // Reset LGPD checkbox error state
-          const lgpdWrapper = document.getElementById('lgpd')?.closest('.form-consent');
-          lgpdWrapper?.classList.remove('error');
-
-          // Hide success message after 5 seconds
-          setTimeout(() => {
-            formSuccess.style.display = 'none';
-            formSuccess.style.animation = '';
-          }, 5000);
-        }, 1000);
-
-      } else {
-        throw new Error('Erro no envio');
+      // Track conversion
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'generate_lead', {
+          event_category: 'engagement',
+          event_label: 'captacao_form'
+        });
       }
 
+      // Open WhatsApp after short delay
+      setTimeout(() => {
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      }, 500);
+
+      // Reset form after delay
+      setTimeout(() => {
+        leadForm.reset();
+        formFields.forEach(field => {
+          const wrapper = field.closest('.form-field');
+          wrapper?.classList.remove('has-value');
+        });
+        const lgpdWrapper = document.getElementById('lgpd')?.closest('.form-consent');
+        lgpdWrapper?.classList.remove('error');
+
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          formSuccess.style.display = 'none';
+          formSuccess.style.animation = '';
+        }, 5000);
+      }, 1000);
+
     } catch (error) {
-      console.error('Form submission error:', error);
-      showFormError('Erro ao enviar. Tente novamente ou entre em contato pelo WhatsApp.');
+      console.error('WhatsApp redirect error:', error);
+      showFormError('Erro ao abrir WhatsApp. Tente novamente.');
     } finally {
       submitBtn.classList.remove('loading');
       submitBtn.disabled = false;
     }
+  }
+
+  function formatWhatsAppMessage(data) {
+    const lines = [
+      '🏠 *Novo Lead - Imobiliária Marques*',
+      '',
+      `👤 *Nome:* ${data.nome}`,
+      `📧 *E-mail:* ${data.email}`,
+      `📱 *WhatsApp:* ${data.telefone}`,
+      ''
+    ];
+
+    return lines.join('\n');
   }
 
   function showFormError(message) {

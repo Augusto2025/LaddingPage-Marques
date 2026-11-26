@@ -64,12 +64,7 @@
                     <h1 id="captacao-title" class="captacao-title">Receba as melhores ofertas<br>em primeira mão</h1>
                     <p class="captacao-subtitle">Cadastre-se e tenha acesso prioritário a imóveis selecionados que combinam com seu perfil de investimento.</p>
 
-                    <form class="captacao-form" id="lead-form" name="captacao" data-netlify="true" netlify-honeypot="bot-field">
-                        <input type="hidden" name="form-name" value="captacao" />
-                        <!-- Honeypot field for spam protection -->
-                        <div style="display: none;" aria-hidden="true">
-                            <label>Não preencha isto se você é humano: <input type="text" name="bot-field" /></label>
-                        </div>
+                    <form class="captacao-form" id="lead-form" novalidate>
                         <div class="form-grid">
                             <div class="form-field">
                                 <label for="nome" class="form-label">Nome completo</label>
@@ -86,7 +81,7 @@
                         </div>
                         <div class="form-consent">
                             <input type="checkbox" id="lgpd" name="lgpd" class="form-checkbox-input" required aria-required="true">
-                            <label for="lgpd" class="form-checkbox-label">Autorizo o contato via WhatsApp/e-mail e concordo com a <a href="privacy.html" class="privacy-link">Política de Privacidade</a> *</label>
+                            <label for="lgpd" class="form-checkbox-label">Autorizo o contato via WhatsApp e concordo com a <a href="privacy.html" class="privacy-link">Política de Privacidade</a> *</label>
                         </div>
                         <button type="submit" class="btn btn--primary btn--lg" id="submit-btn">
                             <span class="btn-text">Quero receber ofertas exclusivas</span>
@@ -94,7 +89,7 @@
                         </button>
                         <p class="form-success" id="form-sucesso" role="status" aria-live="polite" style="display: none;">
                             <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Cadastro realizado! Entraremos em contato em breve.</span>
+                            <span>Redirecionando para o WhatsApp do corretor...</span>
                         </p>
                     </form>
 
