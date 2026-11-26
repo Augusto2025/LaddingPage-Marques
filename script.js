@@ -255,7 +255,7 @@
       // Open WhatsApp with lead data after delay
       setTimeout(() => {
         const msg = formatWhatsAppMessage(data);
-        const whatsappUrl = `https://wa.me/5511999999999?text=${encodeURIComponent(msg)}`;
+        const whatsappUrl = `https://wa.me/5591999999999?text=${encodeURIComponent(msg)}`;
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       }, 2000);
 
