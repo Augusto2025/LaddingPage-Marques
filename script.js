@@ -127,7 +127,7 @@
   }
 
   // ========================================
-  // Form Validation & Submission
+  // Form Validation & Submission (Netlify Forms)
   // ========================================
   function initFormHandling() {
     if (!leadForm) return;
@@ -142,10 +142,19 @@
       });
     });
 
-    leadForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    // LGPD checkbox validation
+    const lgpdCheckbox = document.getElementById('lgpd');
+    if (lgpdCheckbox) {
+      lgpdCheckbox.addEventListener('change', () => {
+        const wrapper = lgpdCheckbox.closest('.form-consent');
+        if (lgpdCheckbox.checked) {
+          wrapper?.classList.remove('error');
+        }
+      });
+    }
 
-      // Validate all fields
+    leadForm.addEventListener('submit', async (e) => {
+      // Validate all fields before submitting
       let isValid = true;
       formFields.forEach(field => {
         if (!validateField(field)) {
@@ -154,21 +163,22 @@
       });
 
       // Check LGPD checkbox
-      const lgpdCheckbox = document.getElementById('lgpd');
       if (lgpdCheckbox && !lgpdCheckbox.checked) {
         lgpdCheckbox.parentElement.classList.add('error');
         isValid = false;
       }
 
       if (!isValid) {
+        e.preventDefault();
         // Focus first invalid field
         const firstInvalid = leadForm.querySelector('.error input, .error select, .error textarea');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      // Submit form
-      await submitForm();
+      // Valid form - submit via fetch to Netlify
+      e.preventDefault();
+      await submitFormNetlify();
     });
   }
 
@@ -228,36 +238,56 @@
     return isValid;
   }
 
-  async function submitForm() {
+  async function submitFormNetlify() {
     const formData = new FormData(leadForm);
-    const data = Object.fromEntries(formData.entries());
 
     // Show loading state
     submitBtn.classList.add('loading');
     submitBtn.disabled = true;
 
     try {
-      // Simulate API call - replace with real endpoint
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Submit to Netlify Forms
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
+      });
 
-      // Success - hide form, show success message
-      leadForm.style.display = 'none';
-      formSuccess.style.display = 'flex';
+      if (response.ok) {
+        // Success - show success message, keep form visible
+        formSuccess.style.display = 'flex';
+        formSuccess.style.animation = 'slideUp 0.4s ease';
 
-      // Track conversion (add your analytics here)
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'generate_lead', {
-          event_category: 'engagement',
-          event_label: 'captacao_form'
-        });
+        // Track conversion (add your analytics here)
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'generate_lead', {
+            event_category: 'engagement',
+            event_label: 'captacao_form'
+          });
+        }
+
+        // Optionally reset form after a delay
+        setTimeout(() => {
+          leadForm.reset();
+          // Remove has-value classes
+          formFields.forEach(field => {
+            const wrapper = field.closest('.form-field');
+            wrapper?.classList.remove('has-value');
+          });
+          // Reset LGPD checkbox error state
+          const lgpdWrapper = document.getElementById('lgpd')?.closest('.form-consent');
+          lgpdWrapper?.classList.remove('error');
+
+          // Hide success message after 5 seconds
+          setTimeout(() => {
+            formSuccess.style.display = 'none';
+            formSuccess.style.animation = '';
+          }, 5000);
+        }, 1000);
+
+      } else {
+        throw new Error('Erro no envio');
       }
-
-      // Open WhatsApp with lead data after delay
-      setTimeout(() => {
-        const msg = formatWhatsAppMessage(data);
-        const whatsappUrl = `https://wa.me/5591999999999?text=${encodeURIComponent(msg)}`;
-        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      }, 2000);
 
     } catch (error) {
       console.error('Form submission error:', error);
@@ -266,19 +296,6 @@
       submitBtn.classList.remove('loading');
       submitBtn.disabled = false;
     }
-  }
-
-  function formatWhatsAppMessage(data) {
-    const lines = [
-      '🏠 *Novo Lead - Imobiliária Marques*',
-      '',
-      `👤 *Nome:* ${data.nome}`,
-      `📧 *E-mail:* ${data.email}`,
-      `📱 *WhatsApp:* ${data.telefone}`,
-      ''
-    ];
-
-    return lines.join('\n');
   }
 
   function showFormError(message) {
