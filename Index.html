@@ -3,164 +3,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Imobiliária Marques - Excelência e confiança patrimonial há três décadas. Imóveis selecionados para investidores exigentes.">
     <title>Institucional | Imobiliária Marques</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <header>
-        <div class="logo">Imobiliária Marques</div>
-        <div class="menu-toggle" id="mobile-menu">
-            <span></span>
-            <span></span>
-            <span></span>
+    <header class="header" role="banner">
+        <div class="container header-inner">
+            <a href="#" class="logo" aria-label="Imobiliária Marques - Início">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span class="logo-text">Imobiliária Marques</span>
+            </a>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="menu-bar" aria-hidden="true"></span>
+                <span class="menu-bar" aria-hidden="true"></span>
+                <span class="menu-bar" aria-hidden="true"></span>
+            </button>
+
+            <nav class="nav" id="nav-menu" role="navigation" aria-label="Navegação principal">
+                <ul class="nav-list">
+                    <li><a href="#historia" class="nav-link">História</a></li>
+                    <li><a href="#especialidades" class="nav-link">Especialidades</a></li>
+                    <li><a href="#compromisso" class="nav-link">Compromisso</a></li>
+                    <li><a href="#contato" class="nav-link nav-cta">Fale Conosco</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="nav-menu">
-            <li><a href="#historia">História</a></li>
-            <li><a href="#servicos">Especialidades</a></li>
-            <li><a href="#visao">Compromisso</a></li>
-        </ul>
     </header>
 
-    <section id="captacao" class="section-padding captacao">
-        <div class="captacao-container">
-            <div class="captacao-texto">
-                <h2>Receba as Melhores Ofertas em Primeira Mão</h2>
-                <p>Cadastre-se e tenha acesso exclusivo a imóveis selecionados que combinam com seu perfil.</p>
-            </div>
-            <form class="captacao-form" id="lead-form">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nome">Nome Completo</label>
-                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+    <main>
+        <section class="captacao" id="captacao" aria-labelledby="captacao-title">
+            <div class="captacao-bg" aria-hidden="true"></div>
+            <div class="container captacao-inner">
+                <div class="captacao-content">
+                    <div class="captacao-badge" aria-hidden="true">
+                        <span class="badge-dot"></span>
+                        <span>Exclusivo para investidores</span>
                     </div>
-                    <div class="form-group">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    <h1 id="captacao-title" class="captacao-title">Receba as melhores ofertas<br>em primeira mão</h1>
+                    <p class="captacao-subtitle">Cadastre-se e tenha acesso prioritário a imóveis selecionados que combinam com seu perfil de investimento.</p>
+
+                    <form class="captacao-form" id="lead-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="nome" class="form-label">Nome completo</label>
+                                <input type="text" id="nome" name="nome" class="form-input" placeholder="Seu nome" required autocomplete="name" aria-required="true">
+                            </div>
+                            <div class="form-field">
+                                <label for="email" class="form-label">E-mail</label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="seu@email.com" required autocomplete="email" aria-required="true">
+                            </div>
+                            <div class="form-field form-field--full">
+                                <label for="telefone" class="form-label">WhatsApp</label>
+                                <input type="tel" id="telefone" name="telefone" class="form-input" placeholder="(11) 99999-9999" required autocomplete="tel" aria-required="true" inputmode="tel">
+                            </div>
+                        </div>
+                        <div class="form-consent">
+                            <input type="checkbox" id="lgpd" name="lgpd" class="form-checkbox-input" required aria-required="true">
+                            <label for="lgpd" class="form-checkbox-label">Autorizo o contato via WhatsApp/e-mail e concordo com a <a href="#" class="privacy-link">Política de Privacidade</a> *</label>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--lg" id="submit-btn">
+                            <span class="btn-text">Quero receber ofertas exclusivas</span>
+                            <span class="btn-loader" aria-hidden="true"></span>
+                        </button>
+                        <p class="form-success" id="form-sucesso" role="status" aria-live="polite" style="display: none;">
+                            <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Cadastro realizado! Entraremos em contato em breve.</span>
+                        </p>
+                    </form>
+
+                    <p class="captacao-trust" aria-hidden="true">
+                        <span class="trust-item">+30 anos de mercado</span>
+                        <span class="trust-divider" aria-hidden="true"></span>
+                        <span class="trust-item">+2.000 famílias atendidas</span>
+                        <span class="trust-divider" aria-hidden="true"></span>
+                        <span class="trust-item">Segurança jurídica total</span>
+                    </p>
+                </div>
+
+                <div class="captacao-image" aria-hidden="true">
+                    <div class="image-placeholder">
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        <span class="placeholder-text">Imagem do empreendimento</span>
+                        <span class="placeholder-hint">800 × 600 px</span>
+                    </div>
+                    <div class="image-accent" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <p class="hero-badge" aria-hidden="true">Desde 1995</p>
+                    <h1 id="hero-title" class="hero-title">Excelência e Confiança Patrimonial</h1>
+                    <p class="hero-description">A Imobiliária Marques combina três décadas de história com uma visão moderna do mercado imobiliário de alto padrão.</p>
+                    <a href="#captacao" class="btn btn--outline btn--lg hero-cta">Começar minha jornada</a>
+                </div>
+            </div>
+            <div class="hero-scroll" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
+            </div>
+        </section>
+
+        <section class="section historia" id="historia" aria-labelledby="historia-title">
+            <div class="container historia-inner">
+                <div class="historia-image" aria-hidden="true">
+                    <div class="image-placeholder image-placeholder--large">
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        <span class="placeholder-text">Foto da sede histórica</span>
+                        <span class="placeholder-hint">700 × 500 px</span>
+                    </div>
+                    <div class="image-accent image-accent--green" aria-hidden="true"></div>
+                    <div class="experience-badge" aria-hidden="true">
+                        <span class="experience-number">29</span>
+                        <span class="experience-label">Anos de Excelência</span>
                     </div>
                 </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="telefone">WhatsApp</label>
-                        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                <div class="historia-content">
+                    <div class="section-header">
+                        <span class="section-tag">Nossa História</span>
+                        <h2 id="historia-title" class="section-title">Tradição que se renova</h2>
                     </div>
-                    <div class="form-group">
-                        <label for="tipo-interesse">Tipo de Imóvel</label>
-                        <select id="tipo-interesse" name="tipo_interesse" required>
-                            <option value="">Selecione</option>
-                            <option value="residencial">Residencial</option>
-                            <option value="comercial">Comercial</option>
-                            <option value="terreno">Terreno</option>
-                            <option value="investimento">Investimento</option>
-                        </select>
+                    <div class="historia-text">
+                        <p>Desde 1995, a Imobiliária Marques se destaca pela seriedade no trato com o patrimônio alheio. O que começou como um escritório especializado em regularização fundiária tornou-se referência em gestão de alto padrão.</p>
+                        <p>Nossa missão é garantir que cada transação seja feita com a máxima segurança jurídica, proporcionando tranquilidade para famílias e investidores que buscam mais do que imóveis — buscam legado.</p>
+                    </div>
+                    <ul class="historia-highlights" aria-label="Destaques da história">
+                        <li>
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </span>
+                            <div>
+                                <strong>Regularização Fundiária</strong>
+                                <span>Especialistas em documentação complexa</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5V6H11V3.01C11 2.12 11.88 1 12.87 1C13.86 1 14.74 2.12 14.73 3.01V12H21Z"></path><path d="M3 5V19A2 2 0 0 0 5 21H19"></path></svg>
+                            </span>
+                            <div>
+                                <strong>Gestão Patrimonial</strong>
+                                <span>Administração completa de ativos</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                            </span>
+                            <div>
+                                <strong>Venda Consultiva</strong>
+                                <span>Estratégias personalizadas por perfil</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section especialidades" id="especialidades" aria-labelledby="especialidades-title">
+            <div class="container">
+                <div class="section-header section-header--center">
+                    <span class="section-tag">O que fazemos</span>
+                    <h2 id="especialidades-title" class="section-title">Nossas Especialidades</h2>
+                    <p class="section-subtitle">Três pilares que sustentam nossa excelência no atendimento a investidores exigentes</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                        <h3 class="service-title">Consultoria Estratégica</h3>
+                        <p class="service-description">Análise profunda de portfólio para investidores que buscam rentabilidade consistente e valorização patrimonial de longo prazo.</p>
+                        <ul class="service-features" aria-label="Características da consultoria">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Análise de mercado personalizada</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Estudo de viabilidade financeira</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Identificação de oportunidades off-market</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card service-card--featured">
+                        <div class="service-badge" aria-hidden="true">Mais procurado</div>
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        </div>
+                        <h3 class="service-title">Gestão Patrimonial</h3>
+                        <p class="service-description">Cuidamos integralmente da sua carteira de imóveis: da manutenção predial à otimização tributária, garantindo rentabilidade e preservação de valor.</p>
+                        <ul class="service-features" aria-label="Características da gestão">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Administração de aluguéis e contratos</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Planejamento tributário e sucessório</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Relatórios mensais de performance</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                        </div>
+                        <h3 class="service-title">Venda Consultiva</h3>
+                        <p class="service-description">Estratégias de marketing exclusivas para propriedades que exigem discrição, posicionamento premium e negociação de alto nível.</p>
+                        <ul class="service-features" aria-label="Características da venda">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Marketing direcionado a compradores qualificados</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Home staging e fotografia profissional</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Negociação conduzida por especialistas</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section compromisso" id="compromisso" aria-labelledby="compromisso-title">
+            <div class="container compromisso-inner">
+                <div class="compromisso-content">
+                    <div class="section-header">
+                        <span class="section-tag">Nossos Valores</span>
+                        <h2 id="compromisso-title" class="section-title">Compromissos que nos guiam</h2>
+                    </div>
+                    <div class="values-grid">
+                        <article class="value-card">
+                            <div class="value-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </div>
+                            <h3 class="value-title">Transparência Absoluta</h3>
+                            <p class="value-description">Relatórios detalhados, comunicação aberta e total clareza em todas as fases da negociação. Sem surpresas, sem letras miúdas.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            </div>
+                            <h3 class="value-title">Inovação Responsável</h3>
+                            <p class="value-description">Investimento contínuo em tecnologia para agilizar processos burocráticos, vistorias digitais e gestão de documentos com segurança.</p>
+                        </article>
+                        <article class="value-card">
+                            <div class="value-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>
+                            </div>
+                            <h3 class="value-title">Sustentabilidade & Legado</h3>
+                            <p class="value-description">Apoio ao desenvolvimento urbano consciente, preservação de áreas verdes e construções que respeitam o meio ambiente e as futuras gerações.</p>
+                        </article>
                     </div>
                 </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="orcamento">Faixa de Investimento</label>
-                        <select id="orcamento" name="orcamento" required>
-                            <option value="">Selecione</option>
-                            <option value="ate-500">Até R$ 500 mil</option>
-                            <option value="500-1m">R$ 500 mil a R$ 1 milhão</option>
-                            <option value="1m-3m">R$ 1 milhão a R$ 3 milhões</option>
-                            <option value="acima-3m">Acima de R$ 3 milhões</option>
-                        </select>
+                <div class="compromisso-image" aria-hidden="true">
+                    <div class="image-placeholder image-placeholder--tall">
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        <span class="placeholder-text">Área verde do empreendimento</span>
+                        <span class="placeholder-hint">500 × 700 px</span>
                     </div>
-                    <div class="form-group">
-                        <label for="regiao">Região de Interesse</label>
-                        <input type="text" id="regiao" name="regiao" placeholder="Bairro, cidade ou região">
+                    <div class="image-accent image-accent--light" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="cta" aria-labelledby="cta-title">
+            <div class="container cta-inner">
+                <div class="cta-content">
+                    <h2 id="cta-title" class="cta-title">Pronto para o próximo passo?</h2>
+                    <p class="cta-description">Agende uma conversa sem compromisso com um de nossos consultores e descubra como podemos valorizar seu patrimônio.</p>
+                    <div class="cta-actions">
+                        <a href="#captacao" class="btn btn--primary btn--lg">Receber ofertas exclusivas</a>
+                        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" class="btn btn--outline btn--lg">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+                            WhatsApp: (11) 99999-9999
+                        </a>
                     </div>
                 </div>
-                <div class="form-checkbox">
-                    <input type="checkbox" id="lgpd" name="lgpd" required>
-                    <label for="lgpd">Autorizo o contato via WhatsApp/e-mail e concordo com a <a href="#">Política de Privacidade</a> *</label>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contato" role="contentinfo">
+        <div class="container footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo" aria-label="Imobiliária Marques - Início">
+                        <span class="logo-mark" aria-hidden="true"></span>
+                        <span class="logo-text">Imobiliária Marques</span>
+                    </a>
+                    <p class="footer-tagline">Elevando o padrão do mercado imobiliário com ética desde 1995.</p>
+                    <div class="footer-social" aria-label="Redes sociais">
+                        <a href="https://instagram.com/marquesoffice" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                    </div>
                 </div>
-                <button type="submit" class="btn-captacao">Quero Receber Ofertas Exclusivas</button>
-                <p class="form-sucesso" id="form-sucesso" style="display: none;">✅ Cadastro realizado! Entraremos em contato em breve.</p>
-            </form>
-        </div>
-    </section>
 
-    <section class="hero-inst">
-        <h1>Excelência e Confiança Patrimonial</h1>
-        <p>A Imobiliária Marques combina três décadas de história com uma visão moderna do mercado imobiliário.</p>
-    </section>
+                <nav class="footer-nav" aria-label="Navegação do rodapé">
+                    <h4 class="footer-heading">Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="#historia">História</a></li>
+                        <li><a href="#especialidades">Especialidades</a></li>
+                        <li><a href="#compromisso">Compromisso</a></li>
+                        <li><a href="#captacao">Receber Ofertas</a></li>
+                    </ul>
+                </nav>
 
-    <section id="historia" class="section-padding sobre-grid">
-        <div class="img-box"></div>
-        <div class="texto-box">
-            <h2>Tradição que se renova</h2>
-            <p>Desde 1995, a Imobiliária Marques se destaca pela seriedade no trato com o patrimônio alheio. O que começou como um escritório especializado em regularização fundiária tornou-se referência em gestão de alto padrão.</p>
-            <br>
-            <p>Nossa missão é garantir que cada transação seja feita com a máxima segurança jurídica, proporcionando tranquilidade para famílias e investidores.</p>
-        </div>
-    </section>
+                <div class="footer-contact">
+                    <h4 class="footer-heading">Contato Direto</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp: (11) 99999-9999</a></li>
+                        <li><a href="mailto:marquesimobiliaria25@gmail.com">marquesimobiliaria25@gmail.com</a></li>
+                    </ul>
+                </div>
 
-    <section id="servicos" class="section-padding servicos">
-        <div class="titulo-central">
-            <h2>Nossa Especialidade</h2>
-        </div>
-        <div class="cards-servicos">
-            <div class="s-card">
-                <h3>Consultoria Estratégica</h3>
-                <p>Análise de portfólio para investidores que buscam rentabilidade e valorização.</p>
+                <address class="footer-address">
+                    <h4 class="footer-heading">Localização</h4>
+                    <p>Belém - PA</p>
+                    <p class="address-detail">Atendimento presencial com hora marcada</p>
+                </address>
             </div>
-            <div class="s-card">
-                <h3>Gestão Patrimonial</h3>
-                <p>Cuidamos da sua carteira de imóveis, desde a manutenção até a parte tributária.</p>
-            </div>
-            <div class="s-card">
-                <h3>Venda Consultiva</h3>
-                <p>Estratégias de marketing exclusivas para propriedades que exigem discrição e valor.</p>
-            </div>
-        </div>
-    </section>
 
-    <section id="visao" class="section-padding missao-visao">
-        <div class="titulo-central">
-            <h2>Nossos Compromissos</h2>
-        </div>
-        <div class="valores-grid">
-            <div class="valor-box">
-                <h4>Transparência</h4>
-                <p>Relatórios detalhados e comunicação aberta em todas as fases da negociação.</p>
-            </div>
-            <div class="valor-box">
-                <h4>Inovação</h4>
-                <p>Investimento em tecnologia para agilizar processos burocráticos e vistorias.</p>
-            </div>
-            <div class="valor-box">
-                <h4>Sustentabilidade</h4>
-                <p>Apoio ao desenvolvimento urbano consciente e à preservação de áreas verdes.</p>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Imobiliária Marques. Todos os direitos reservados.</p>
+                <nav class="footer-legal" aria-label="Links legais">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </nav>
             </div>
         </div>
-    </section>
-
-    <footer>
-        <div class="footer-grid">
-            <div>
-                <h4>Imobiliária Marques</h4>
-                <p>Elevando o padrão do mercado imobiliário com ética desde 1995.</p>
-            </div>
-            <div>
-                <h4>Contato Direto</h4>
-                <a href="https://wa.me/5511999999999" target="_blank">WhatsApp 1: (11) 9999-9999</a>
-                <a href="https://wa.me/5511999999999" target="_blank">WhatsApp 2: (11) 9999-9999</a>
-                <a href="https://wa.me/5511999999999" target="_blank">WhatsApp 3: (11) 9999-9999</a>
-                <a href="mailto:marquesimobiliaria25@gmail.com">E-mail: marquesimobiliaria25@gmail.com</a>
-            </div>
-            <div>
-                <h4>Siga-nos</h4>
-                <a href="https://instagram.com/marquesoffice" target="_blank">Instagram: @imobiliariamarquesoffice</a>
-                <!-- <a href="#">LinkedIn /imob-marques</a> -->
-            </div>
-            <div>
-                <h4>Localização</h4>
-                <p>Belém - PA</p>
-            </div>
-        </div>
-        <hr style="opacity: 0.1; margin-bottom: 1.5rem;">
-        <p style="text-align: center; font-size: 0.8rem;">&copy; 2026 Imobiliária Marques. Todos os direitos reservados.</p>
     </footer>
 
     <script src="script.js"></script>
