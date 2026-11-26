@@ -18,10 +18,68 @@
         <ul class="nav-menu">
             <li><a href="#historia">História</a></li>
             <li><a href="#servicos">Especialidades</a></li>
-            <li><a href="#equipe">Liderança</a></li>
             <li><a href="#visao">Compromisso</a></li>
         </ul>
     </header>
+
+    <section id="captacao" class="section-padding captacao">
+        <div class="captacao-container">
+            <div class="captacao-texto">
+                <h2>Receba as Melhores Ofertas em Primeira Mão</h2>
+                <p>Cadastre-se e tenha acesso exclusivo a imóveis selecionados que combinam com seu perfil.</p>
+            </div>
+            <form class="captacao-form" id="lead-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefone">WhatsApp</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo-interesse">Tipo de Imóvel</label>
+                        <select id="tipo-interesse" name="tipo_interesse" required>
+                            <option value="">Selecione</option>
+                            <option value="residencial">Residencial</option>
+                            <option value="comercial">Comercial</option>
+                            <option value="terreno">Terreno</option>
+                            <option value="investimento">Investimento</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orcamento">Faixa de Investimento</label>
+                        <select id="orcamento" name="orcamento" required>
+                            <option value="">Selecione</option>
+                            <option value="ate-500">Até R$ 500 mil</option>
+                            <option value="500-1m">R$ 500 mil a R$ 1 milhão</option>
+                            <option value="1m-3m">R$ 1 milhão a R$ 3 milhões</option>
+                            <option value="acima-3m">Acima de R$ 3 milhões</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="regiao">Região de Interesse</label>
+                        <input type="text" id="regiao" name="regiao" placeholder="Bairro, cidade ou região">
+                    </div>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="lgpd" name="lgpd" required>
+                    <label for="lgpd">Autorizo o contato via WhatsApp/e-mail e concordo com a <a href="#">Política de Privacidade</a> *</label>
+                </div>
+                <button type="submit" class="btn-captacao">Quero Receber Ofertas Exclusivas</button>
+                <p class="form-sucesso" id="form-sucesso" style="display: none;">✅ Cadastro realizado! Entraremos em contato em breve.</p>
+            </form>
+        </div>
+    </section>
 
     <section class="hero-inst">
         <h1>Excelência e Confiança Patrimonial</h1>
@@ -58,45 +116,6 @@
         </div>
     </section>
 
-    <section id="equipe" class="section-padding">
-        <div class="titulo-central">
-            <h2>Liderança Executiva</h2>
-            <p>Os especialistas responsáveis pela nossa solidez no mercado.</p>
-        </div>
-        <div class="equipe-grid">
-            <div class="membro">
-                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Augusto Marques">
-                <h4>Augusto Marques</h4>
-                <p><small>Presidente & Fundador</small></p>
-            </div>
-            <div class="membro">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Helena Marques">
-                <h4>Helena Marques</h4>
-                <p><small>Diretora de Operações</small></p>
-            </div>
-            <div class="membro">
-                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Ricardo Souza">
-                <h4>Ricardo Souza</h4>
-                <p><small>Chief Legal Officer</small></p>
-            </div>
-            <div class="membro">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Marcos Vinícius">
-                <h4>Marcos Vinícius</h4>
-                <p><small>Diretor Comercial</small></p>
-            </div>
-            <div class="membro">
-                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Patrícia Lima">
-                <h4>Patrícia Lima</h4>
-                <p><small>Gerente de Atendimento</small></p>
-            </div>
-            <div class="membro">
-                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80" alt="Eduardo Dias">
-                <h4>Eduardo Dias</h4>
-                <p><small>Diretor Financeiro</small></p>
-            </div>
-        </div>
-    </section>
-
     <section id="visao" class="section-padding missao-visao">
         <div class="titulo-central">
             <h2>Nossos Compromissos</h2>
@@ -121,7 +140,7 @@
         <div class="footer-grid">
             <div>
                 <h4>Imobiliária Marques</h4>
-                <p>Elevando o padrão do mercado imobiliário com ética.</p>
+                <p>Elevando o padrão do mercado imobiliário com ética desde 1995.</p>
             </div>
             <div>
                 <h4>Contato Direto</h4>
