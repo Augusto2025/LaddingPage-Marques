@@ -1118,6 +1118,24 @@ p {
   max-width: 100%;
 }
 
+.highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-sage);
+  border-radius: var(--radius-md);
+  color: var(--color-emerald);
+  margin-bottom: var(--space-2);
+  flex-shrink: 0;
+}
+
+.highlight-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
 /* ========================================
    ESPECIALIDADES SECTION
    ======================================== */
@@ -1674,6 +1692,16 @@ p {
     min-height: 300px;
   }
 
+  .highlight-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .highlight-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
   .services-grid {
     grid-template-columns: 1fr;
   }
@@ -1723,6 +1751,16 @@ p {
 
   .section-title {
     font-size: var(--text-3xl);
+  }
+
+  .highlight-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .highlight-icon svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
