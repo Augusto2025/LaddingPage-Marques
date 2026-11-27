@@ -249,7 +249,7 @@
     try {
       // Build WhatsApp message
       const msg = formatWhatsAppMessage(data);
-      const whatsappUrl = `https://wa.me/5591999999999?text=${encodeURIComponent(msg)}`;
+      const whatsappUrl = `https://wa.me/5591982117901?text=${encodeURIComponent(msg)}`;
 
       // Show success message (form stays visible)
       formSuccess.style.display = 'flex';
